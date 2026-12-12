@@ -1,0 +1,152 @@
+[
+  {
+    "id": "scarcity_fomo",
+    "name": "Khan hiếm & sắp cháy hàng",
+    "prompt": "Không khí khan hiếm chân thực, hành động sử dụng sản phẩm khẩn trương liên tục: ngay 0s thấy ĐẦY ĐỦ sản phẩm ở ĐÚNG KÍCH THƯỚC THẬT bên chồng hộp hàng đang đóng dở (không thu nhỏ đồ lớn lên tay). Mở và kết nói trực diện với thần thái nghiêm túc dứt khoát tự nhiên (không nhăn nhó hốt hoảng giả); đoạn giữa ưu tiên thao tác sử dụng thực tế cường độ cao kết hợp thuyết minh đè không cần mấp máy môi (có mồ hôi nhẹ nếu tập luyện/làm nặng), kết bằng nụ cười thúc giục chân thành. 1 KOL thúc giục hoặc 2–3 KOLs đứng cùng tương tác mỗi cảnh 1 người nói chính (cuối video có thể đồng thanh chốt giữ suất đặt sớm, không bịa giá giả).",
+    "hook": "Lô này còn ít lắm rồi, xem kỹ trước khi hết mẫu nhé!",
+    "demo": "Hiện đủ sản phẩm đúng cỡ thật ngay 0s giữa nhịp đóng đơn gấp, chỉ điểm đáng tiền và chốt sớm.",
+    "unboxing": false,
+    "silent": false,
+    "legacyPrompt": "Không khí khan hiếm sắp hết hàng, đóng đơn tất bật."
+  },
+  {
+    "id": "drama_skit",
+    "name": "Tiểu phẩm đối đầu",
+    "prompt": "Tiểu phẩm cao trào có duyên hài tự nhiên, KHÔNG làm lố hay méo mặt ở đoạn đầu: ngay 0s thấy ĐẦY ĐỦ sản phẩm ở ĐÚNG KÍCH THƯỚC THẬT (đồ to đặt đứng trên sàn đúng cỡ thật, không thu nhỏ lên tay). Cảnh đầu nhướng mày hoài nghi nhẹ kiểu tự nhiên khi nói hook trực diện; cảnh giữa tập trung sử dụng/test thật hết công suất (thở nhịp đều, lấm tấm mồ hôi nhẹ nếu vận động, thuyết minh đè mà không cần mấp máy môi); cảnh cuối bật sáng ánh mắt thích thú rồi cười khoái chí duyên dáng chốt CTA (1 KOL tự phản biện hoặc 2–3 KOLs cùng khung hình mỗi cảnh thoại 1 người nói, cuối có thể đồng thanh CTA).",
+    "hook": "Vẫn làm thế mà bảo tiện à?",
+    "demo": "Hiện trọn sản phẩm đúng cỡ thật ngay 0s, thao tác tính năng chính chứng minh hiệu quả.",
+    "unboxing": false,
+    "silent": false,
+    "legacyPrompt": "Tiểu phẩm đối đầu có hài, tranh luận xuyên lúc demo."
+  },
+  {
+    "id": "heated_debate",
+    "name": "Tranh luận hài gay gắt",
+    "prompt": "Tranh luận hài duyên với biểu cảm tự nhiên vừa độ (nhướng mày nghi ngờ nhẹ, mỉm cười thách thức ở đầu video — không nhăn nhó méo mặt hay trợn mắt lố), thấy ĐẦY ĐỦ sản phẩm đúng kích thước thật ngay 0s: nói trực diện đầu và cuối; đoạn giữa thực hành/vận hành sản phẩm thật liên tục kèm giọng review đè không bắt buộc mấp máy môi (có mồ hôi/gồng sức chân thực nếu vận động/làm nặng), 2–3 KOLs đứng cùng kiểm chứng nhưng chia lượt thoại rõ theo cảnh.",
+    "hook": "Nói hay vậy, thử ngay xem nào!",
+    "demo": "Hiện đủ sản phẩm đúng cỡ thật và thử trực tiếp tính năng nổi bật ngay từ 0s.",
+    "unboxing": false,
+    "silent": false,
+    "legacyPrompt": "Tranh luận hài gay gắt và demo liên tục."
+  },
+  {
+    "id": "realistic_in_use_no_box",
+    "name": "Dùng ngay, không mở hộp",
+    "prompt": "Review thực chiến hành động là trung tâm, bỏ qua mở hộp: ngay 0s đã thấy ĐẦY ĐỦ sản phẩm ở ĐÚNG KÍCH THƯỚC THẬT đang dùng trực tiếp (đồ tập thì tập/chạy thẳng trên máy/con lăn; đồ gia dụng/nội thất thao tác thật hết công suất, không đứng nói suông). Đầu và cuối nói trực diện khớp miệng; đoạn giữa ưu tiên thực hành liên tục kèm giọng review đè tự nhiên không cần mấp máy môi, cảm xúc khuôn mặt chuyển rõ theo nhịp thử (có mồ hôi/gồng sức nếu vận động) và phản ứng bất ngờ phấn khởi. Không mở hộp hay xé bao bì.",
+    "hook": "Kiểm tra cùng mình một thao tác dùng món này nhé.",
+    "demo": "Hiện đủ nguyên dáng sản phẩm đúng cỡ thật và thực hiện thao tác cốt lõi từ 0s.",
+    "unboxing": false,
+    "silent": false,
+    "legacyPrompt": "Video review thực chiến dùng ngay trên tay hoặc môi trường thực tế, TUYỆT ĐỐI KHÔNG mở hộp, KHÔNG xé bao bì."
+  },
+  {
+    "id": "realistic",
+    "name": "Review bóc hộp & trải nghiệm",
+    "prompt": "Ngay 0s thấy ĐẦY ĐỦ sản phẩm đúng kích thước thật ngoài đời trong bối cảnh bên cạnh hộp mở sẵn 1 phần (đồ to đặt đứng vững trên sàn cạnh thùng mở; đồ nhỏ trên bàn/tay; không thu nhỏ đồ lớn), chuyển nhanh sang kiểm tra chất liệu và công năng thật (1 KOL độc diễn hoặc 2–3 KOLs cùng kiểm tra, mỗi cảnh 1 người nói chính, cuối có thể đồng thanh CTA).",
+    "hook": "Trong hộp có gì và dùng ra sao? Mở thử nhé.",
+    "demo": "Hiện rõ sản phẩm đúng cỡ thật ngay 0s cạnh hộp mở, kiểm tra chất liệu và thao tác.",
+    "unboxing": true,
+    "silent": false,
+    "legacyPrompt": "Video review chân thực trên tay, ánh sáng phòng tự nhiên, biểu cảm chân thật."
+  },
+  {
+    "id": "kol_trendy",
+    "name": "KOL trẻ trung & tương tác tự nhiên",
+    "prompt": "Phong cách Gen-Z năng động, tươi tắn và dễ mến tự nhiên (không diễn lố): ngay 0s thấy ĐẦY ĐỦ sản phẩm đúng kích thước thật và bắt tay dùng thật ngay (không chỉ cầm tạo dáng nói suông). Đầu/cuối nói bắt tai khớp miệng; đoạn giữa lăn/chạy/thử nghiệm thực tế nhiệt tình với voiceover đè tự nhiên không cần mấp máy môi, có mồ hôi nhẹ nếu vận động rồi mỉm cười hào hứng rạng rỡ (1 KOL hoặc 2–3 KOLs mỗi cảnh 1 người nói chính, cuối có thể đồng thanh CTA). Không bịa trend hay doanh số.",
+    "hook": "Bạn chọn món này vì dáng vẻ hay cách dùng?",
+    "demo": "Hiện trọn sản phẩm đúng cỡ thật và thử ngay điểm nhấn từ 0s với biểu cảm năng lượng.",
+    "unboxing": false,
+    "silent": false,
+    "legacyPrompt": "Video KOL Gen-Z năng động, nhịp cắt cảnh nhanh, bắt trend TikTok cực cuốn."
+  },
+  {
+    "id": "asmr_unboxing",
+    "name": "ASMR âm thanh & chất liệu",
+    "prompt": "ASMR siêu nét: ngay 0s thấy rõ toàn bộ sản phẩm đúng kích thước thật ngoài đời (đặt đúng vị trí thực tế hoặc mở hộp với đồ vừa) khi chạm bề mặt, đóng mở cửa/khớp hoặc bấm nút tạo âm thanh cơ học rõ nét trong 2–3 cảnh liên tục. Không lời nói.",
+    "hook": "Nghe thử âm thanh khi chạm vào món này.",
+    "demo": "Quay trọn dáng sản phẩm đúng cỡ thật từ 0s khi chạm chất liệu và thao tác rõ âm thanh.",
+    "unboxing": true,
+    "silent": true,
+    "legacyPrompt": "Video phong cách ASMR siêu nét từng chi tiết micro."
+  },
+  {
+    "id": "problem_solving",
+    "name": "Tình huống & cách giải quyết",
+    "prompt": "Ngay từ 0s thấy ĐẦY ĐỦ sản phẩm đúng kích thước thật giữa tình huống bất tiện đời thường (không thu nhỏ đồ lớn lên tay): mở đầu KOL hơi nhíu mày băn khoăn rất tự nhiên trước vấn đề (không nhăn nhó làm lố), rồi bắt tay dùng sản phẩm xử lý trực tiếp nhiều nhịp liên tục ở cảnh giữa (dùng voiceover đè tự nhiên không cần mấp máy môi, có mồ hôi nhẹ chân thực nếu làm việc nặng hoặc tập luyện), kết bằng nụ cười nhẹ nhõm hài lòng & CTA (1 KOL hoặc 2–3 KOLs mỗi cảnh 1 người nói, cuối có thể đồng thanh CTA).",
+    "hook": "Gặp bất tiện này thì nên bắt đầu kiểm tra từ đâu?",
+    "demo": "Hiện đủ sản phẩm đúng cỡ thật từ 0s trong tình huống bất tiện và xử lý gọn trực quan.",
+    "unboxing": false,
+    "silent": false,
+    "legacyPrompt": "Mở đầu kịch tính bằng một sự cố đời thường oái oăm rồi giải quyết dứt điểm."
+  },
+  {
+    "id": "before_after",
+    "name": "So sánh trước & sau sử dụng",
+    "prompt": "Giữ cùng góc máy sạch sẽ, ngay 0s đã thấy ĐẦY ĐỦ sản phẩm đúng kích thước thật tại vị trí sử dụng bên cạnh đồ vật cần xử lý để đối chiếu trực diện Trước và Sau sử dụng, nói nhịp nhanh dứt khoát (1 KOL đối chiếu hoặc 2–3 KOLs cùng kiểm chứng mỗi cảnh 1 người nói, cuối có thể đồng thanh CTA).",
+    "hook": "Đặt hai cách sử dụng cạnh nhau để nhìn cho rõ nhé.",
+    "demo": "Giữ góc máy rõ sản phẩm đúng cỡ thật từ 0s, đối chiếu trung thực trước và sau thao tác.",
+    "unboxing": false,
+    "silent": false,
+    "legacyPrompt": "Hook mở đầu trực quan đối chiếu Trước và Sau."
+  },
+  {
+    "id": "durability_test",
+    "name": "Kiểm tra thực tế & độ chắc",
+    "prompt": "Ngay 0s hiện ĐẦY ĐỦ sản phẩm đúng kích thước thật tại bối cảnh (đồ to đặt đứng vững trên sàn; đồ tập thì tập/chạy trực tiếp trên sản phẩm, không đứng cạnh nói suông): dành phần lớn thời lượng thử tải, vận hành, tập luyện/lăn/chạy thật hết công suất (có mồ hôi nhẹ/gồng cơ chân thực khi dùng sức; đoạn giữa dùng giọng thuyết minh đè tự nhiên không cần mấp máy môi), biểu cảm đi từ nghiêm túc soi kỹ sang gật gù tâm đắc hài lòng rồi chốt CTA.",
+    "hook": "Cùng kiểm tra phần nhìn thấy và cách dùng món này nhé.",
+    "demo": "Hiện trọn sản phẩm đúng cỡ thật từ 0s, kiểm tra trực diện khớp nối, bề mặt và độ chắc.",
+    "unboxing": false,
+    "silent": false,
+    "legacyPrompt": "Kiểm tra thực tế độ chắc và hoàn thiện sản phẩm."
+  },
+  {
+    "id": "expert_breakdown",
+    "name": "Giải thích thông số & chi tiết",
+    "prompt": "Chuyên gia đứng cạnh hoặc tương tác trực tiếp với ĐẦY ĐỦ sản phẩm đúng kích thước thật ngay từ 0s (đồ to đặt trên sàn/bàn rộng; đồ nhỏ trên tay) chỉ thẳng vào chi tiết cấu tạo và thông số có căn cứ, nói nhịp nhanh súc tích (1 KOL thuyết minh hoặc 2–3 KOLs đứng cùng mỗi cảnh 1 người nói, cuối có thể đồng thanh CTA). Chỉ giữ điểm đắt giá nhất.",
+    "hook": "Chi tiết nào của món này đáng xem kỹ trước khi chọn?",
+    "demo": "Hiện rõ sản phẩm đúng cỡ thật từ 0s và chỉ trực tiếp vào chi tiết cấu tạo có nguồn.",
+    "unboxing": false,
+    "silent": false,
+    "legacyPrompt": "Video chuyên gia uy tín phân tích chi tiết và thông số sản phẩm."
+  },
+  {
+    "id": "luxury_aesthetic",
+    "name": "Sang trọng & bố cục gọn",
+    "prompt": "Bố cục sạch đẹp, ánh sáng dịu sang trọng: ngay 0s sản phẩm hiện nổi bật đúng kích thước thật trong không gian tinh tế (KOL đứng cạnh chạm/nâng nhẹ hoặc đặt chuẩn vị trí dùng, không thu nhỏ đồ lớn), nói nhịp gọn cuốn hút quay cận chi tiết chất liệu (1 KOL thần thái hoặc 2–3 KOLs tương tác nhã nhặn mỗi cảnh 1 người nói).",
+    "hook": "Nhìn gần một chi tiết nhỏ để chọn cho hợp nhé.",
+    "demo": "Hiện sản phẩm đúng cỡ thật từ 0s trong ánh sáng dịu, lia cận đường nét và chất liệu.",
+    "unboxing": false,
+    "silent": false,
+    "legacyPrompt": "Phong cách Cinematic điện ảnh cao cấp, ánh sáng mềm mại."
+  },
+  {
+    "id": "day_in_life",
+    "name": "Khoảnh khắc sử dụng đời thường",
+    "prompt": "Khoảnh khắc sử dụng tự nhiên ngay tại 1 bối cảnh chính: ngay 0s đã thấy ĐẦY ĐỦ sản phẩm đúng kích thước thật đang đặt và sử dụng trong sinh hoạt (đồ to kê đúng góc phòng; đồ nhỏ trên tay/bàn), nói nhịp nhanh tự nhiên trong 2–3 cảnh liên hoàn (1 KOL hoặc 2–3 KOLs đứng cùng tương tác mỗi cảnh 1 người nói, cuối có thể đồng thanh CTA).",
+    "hook": "Một lúc dùng món này trong ngày trông như thế nào?",
+    "demo": "Hiện trọn sản phẩm đúng cỡ thật từ 0s khi dùng trong sinh hoạt thực tế tại một địa điểm.",
+    "unboxing": false,
+    "silent": false,
+    "legacyPrompt": "Dạng vlog đời thường chân thực tại một bối cảnh."
+  },
+  {
+    "id": "family_gift_care",
+    "name": "Gia đình / Con mua tặng Bố Mẹ",
+    "prompt": "Kịch bản gia đình ấm áp chân thực cho người lớn tuổi (~58–68t) hoặc con (~26–32t) mua tặng bố mẹ: ngay 0s thấy ĐẦY ĐỦ sản phẩm ở ĐÚNG KÍCH THƯỚC THẬT tại phòng sinh hoạt gia đình. Đoạn đầu nói chân tình; đoạn giữa ưu tiên bố mẹ thực hành dùng thật (ngồi thử, bấm đo, mặc thử) kèm voiceover đè tự nhiên không cần mấp máy môi liên tục; kết bằng nụ cười phúc hậu.",
+    "hook": "Mua món này tặng bố mẹ dùng thử ngay nhé.",
+    "demo": "Hiện sản phẩm đúng cỡ thật từ 0s, con cái và bố mẹ cùng thử thực tế.",
+    "unboxing": false,
+    "silent": false,
+    "legacyPrompt": "Kịch bản gia đình ấm áp: con cái mua tặng hoặc người lớn tuổi trực tiếp trải nghiệm sản phẩm chăm sóc sức khỏe, giữ ấm, thư giãn."
+  },
+  {
+    "id": "tips_and_tricks",
+    "name": "Mẹo sử dụng có căn cứ",
+    "prompt": "Ngay 0s thấy ĐẦY ĐỦ sản phẩm đúng kích thước thật trong bối cảnh sử dụng (không ép cầm tay nếu là đồ lớn), vừa nói nhịp nhanh dứt khoát vừa chỉ mẹo dùng đúng cách giúp tối ưu hiệu quả từ thông số/hướng dẫn có sẵn (1 KOL thao tác hoặc 2–3 KOLs đứng cùng hướng dẫn mỗi cảnh 1 người nói, cuối có thể đồng thanh chốt CTA).",
+    "hook": "Trước khi dùng, cùng nhìn kỹ thao tác này nhé.",
+    "demo": "Hiện nguyên sản phẩm đúng cỡ thật từ 0s và thực hiện mẹo dùng đúng kỹ thuật theo hướng dẫn.",
+    "unboxing": false,
+    "silent": false,
+    "legacyPrompt": "Video hướng dẫn mẹo sử dụng thông minh có căn cứ."
+  }
+]

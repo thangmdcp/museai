@@ -1,0 +1,70 @@
+{
+  "analysis": {
+    "productType": "Dụng cụ bón phân đeo vai đa năng",
+    "niche": "gardening_plants",
+    "benefit": "Bón phân dạng hạt đeo vai, dẫn hạt qua ống xuống gốc mà không cần cúi lưng, tiết kiệm thời gian và sức lực.",
+    "evidenceIds": [
+      "p0",
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "uncertainties": [
+      "Dung tích bình chưa rõ vì ảnh chỉ ghi đại dung lượng, không có số lít",
+      "Có hai loại ống đi kèm nhưng chưa rõ mỗi loại dùng cho cách bón nào",
+      "Kích cỡ hạt phân phù hợp chưa rõ"
+    ],
+    "visualObservations": [
+      "Bình nhựa màu cam hình chữ nhật, nắp cam, thân in chữ trắng",
+      "Mặt sau bình có dây đeo vai đen với khóa vàng",
+      "Ống nhựa trắng dài với khớp nối vàng, tay cầm cam hình chữ T",
+      "Đầu nhả hạt màu cam ở cuối ống, ống mềm trắng cong và tay bóp trắng",
+      "Ảnh p3 ghi lượng phân điều chỉnh được, không cần cúi lưng, tiết kiệm thời gian và sức lực"
+    ],
+    "productLock": {
+      "anchorImageId": "p2",
+      "imageIds": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "variantLabel": "Màu cam",
+      "appearance": "Bình nhựa màu cam hình chữ nhật, nắp cam, thân in chữ trắng; ống nhựa trắng dài với khớp nối vàng, tay cầm cam chữ T, đầu nhả hạt cam, ống mềm trắng cong và tay bóp trắng.",
+      "omittedClaims": [],
+      "needsSelection": false,
+      "reason": "Ảnh p2 nền trắng thấy rõ toàn bộ bình cam và ống trắng, các ảnh còn lại cùng mẫu."
+    }
+  },
+  "variants": [
+    {
+      "scene": "Xưởng sản xuất dụng cụ nông nghiệp, bàn kiểm tra và đóng gói với nhiều bình bón phân đeo vai màu cam cùng mẫu xếp trên bàn, nhóm kiểm tra và đóng gói phía sau",
+      "hooks": [
+        "Đừng chọn bình bón phân chỉ vì to.",
+        "Bón phân bằng tay nhanh hơn máy này à?",
+        "Tưởng đeo vai nặng, ai ngờ bón rất nhẹ."
+      ],
+      "demo": "Người dẫn đeo bình cam, cầm ống trắng, bấm tay cầm cho hạt rơi xuống khay hứng, bạn diễn giữ ống và xếp các bình cùng mẫu trên bàn kiểm tra.",
+      "mainLine": "Bình cam đeo vai, ống trắng dẫn hạt xuống đúng gốc, không cần cúi lưng.",
+      "supportingLine": "Tay bón đều hơn, sao phải đeo bình?",
+      "cta": "Bạn chọn bón tay hay đeo bình này?",
+      "beats": [
+        {
+          "start": 0,
+          "end": 3,
+          "action": "Người dẫn đeo bình cam nhìn camera nói hook ngay giây 0, bạn diễn đứng cạnh bàn kiểm tra."
+        },
+        {
+          "start": 3,
+          "end": 27,
+          "action": "Người dẫn cầm ống trắng bấm tay cầm cho hạt rơi xuống khay hứng, bạn diễn giữ ống và xếp bình cùng mẫu."
+        },
+        {
+          "start": 27,
+          "end": 30,
+          "action": "Người dẫn nhìn camera chốt CTA, bạn diễn giơ bình cam cùng mẫu lên bàn."
+        }
+      ]
+    }
+  ]
+}

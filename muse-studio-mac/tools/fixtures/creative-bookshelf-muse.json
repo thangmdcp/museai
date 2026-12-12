@@ -1,0 +1,66 @@
+{
+  "title": "Kệ Sách Đa Năng giúp bạn cất gọn đồ đạc tiết kiệm không gian",
+  "scene": "Góc học tập và làm việc tại nhà, kệ sách gỗ đặt sát tường cạnh bàn làm việc trắng, ánh sáng tự nhiên",
+  "hook": "Góc làm việc bừa bộn thế này, chỉ cần một chiếc kệ là gọn lại ngay.",
+  "demo": "KOL xếp sách đứng ngay ngắn lên tầng giữa, đặt chậu cây nhỏ và hộp lưu trữ lên tầng dưới, đặt quả địa cầu và khung ảnh lên tầng trên, chạm tay vào góc bo tròn mịn của tấm kệ rồi lùi lại nhìn góc làm việc gọn gàng bên cạnh bàn",
+  "mainLine": "Kệ gỗ này để được cả sách, cây và hộp đồ, góc làm việc gọn hẳn mà vẫn thoáng.",
+  "supportingLine": "",
+  "cta": "Ai đang cần góc học tập gọn gàng thì lưu lại mẫu kệ này nhé.",
+  "hooks": [
+    "Góc làm việc bừa bộn thế này, chỉ cần một chiếc kệ là gọn lại ngay.",
+    "Đừng để sách vứt lung tung nữa, xếp lên kệ này nhìn thoáng hẳn.",
+    "Kệ nhỏ mà để được nhiều đồ thế này, ai ở phòng nhỏ cũng cần."
+  ],
+  "beats": [
+    {
+      "action": "KOL đứng cạnh bàn làm việc bừa bộn, quay sang chiếc kệ trắng cột gỗ bên cạnh và nói hook",
+      "end": 3,
+      "start": 0
+    },
+    {
+      "action": "KOL xếp sách đứng ngay ngắn lên tầng giữa của kệ, chỉnh lại gáy sách cho thẳng hàng",
+      "end": 10,
+      "start": 3
+    },
+    {
+      "action": "KOL đặt chậu cây nhỏ và hộp lưu trữ lên tầng dưới, đặt quả địa cầu và khung ảnh lên tầng trên",
+      "end": 18,
+      "start": 10
+    },
+    {
+      "action": "KOL chạm tay vào góc bo tròn mịn của tấm kệ, lùi lại nhìn toàn bộ góc học tập đã gọn gàng bên cạnh bàn làm việc",
+      "end": 27,
+      "start": 18
+    },
+    {
+      "action": "KOL đứng cạnh kệ đã xếp đầy đồ, mỉm cười và nói CTA, camera giữ nguyên góc làm việc",
+      "end": 30,
+      "start": 27
+    }
+  ],
+  "analysis": {
+    "benefit": "Cất gọn sách, đồ trang trí và hộp lưu trữ lên nhiều tầng, giúp góc học tập và làm việc tiết kiệm không gian và gọn gàng hơn",
+    "evidenceIds": [
+      "f0",
+      "f1"
+    ],
+    "niche": "furniture_storage",
+    "productType": "Kệ sách đa năng nhiều tầng bằng gỗ",
+    "uncertainties": [
+      "Số tầng và kích thước cụ thể của biến thể này chưa rõ vì facts ghi 40245 không khớp với nhiều cỡ trong mô tả",
+      "Màu sắc cụ thể của biến thể này chưa xác định rõ từ facts",
+      "Khả năng chịu tải thực tế cho từng tầng chưa được thể hiện trong ảnh"
+    ],
+    "visualObservations": [
+      "Kệ màu trắng với cột gỗ sáng, nhiều tầng, đặt cạnh bàn làm việc trắng trong phòng sàn gỗ",
+      "Trên các tầng có sách xếp đứng, chậu cây nhỏ, tượng mèo đen, quả địa cầu, khung ảnh và hộp lưu trữ",
+      "Cận cảnh góc tấm kệ bo tròn, mịn, cạnh cột gỗ sáng",
+      "Ảnh ghi các tầng được đánh số và phân loại để sắp xếp đồ theo nhóm",
+      "Phòng có rèm trắng, thảm họa tiết, ghế gỗ và ánh sáng tự nhiên"
+    ]
+  },
+  "facts": [
+    "Lắp ráp: Lắp ráp hoàn chỉnh",
+    "Chất liệu: Gỗ"
+  ]
+}

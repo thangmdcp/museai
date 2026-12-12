@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muse AI Tool - Video Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- ==================== LEFT SIDEBAR ==================== -->
+      <aside class="sidebar">
+        <div class="brand-card" title="Muse AI Studio">
+          <div class="brand-logo-badge">MUSE<br>PRO</div>
+        </div>
+
+        <nav class="side-nav">
+          <button class="nav-item active" data-view="batch" id="navItemBatch" title="Cấu hình & Tạo video Shopee">
+            <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            <span>Tạo video</span>
+          </button>
+
+          <button class="nav-item" data-view="queue" id="navItemQueue" title="Hàng chờ video">
+            <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>Hàng chờ</span>
+            <span class="nav-badge" id="navBadgeQueue">0</span>
+          </button>
+
+          <button class="nav-item" data-view="completed" id="navItemCompleted" title="Video đã hoàn thành">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+            <span>Video xong</span>
+            <span class="nav-badge" id="navBadgeCompleted">0</span>
+          </button>
+
+          <button class="nav-item" data-view="accounts" id="navItemAccounts" title="Quản lý Tài khoản & Proxy">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Tài khoản</span>
+            <span class="nav-badge" id="navBadgeAccounts">0</span>
+          </button>
+        </nav>
+
+        <!-- Sidebar Footer Controls -->
+        <div class="sidebar-status-box">
+          <button class="sidebar-icon-btn" id="btnSideShowChrome" title="Hiện và xếp gọn Chrome">👁</button>
+          <button class="sidebar-icon-btn" id="btnSideHideChrome" title="Thu nhỏ các cửa sổ Chrome">🙈</button>
+          
+          <div style="display: flex; gap: 2px; align-items: center; margin-top: 4px;">
+            <button class="btn btn-soft btn-sm" id="zoomOutBtn" style="padding: 2px 5px; font-size: 10px;">−</button>
+            <span class="zoom-val" id="zoomValueText" style="font-size: 10px; color: var(--text-dim); cursor: pointer;" title="Đặt lại 100%">100%</span>
+            <button class="btn btn-soft btn-sm" id="zoomInBtn" style="padding: 2px 5px; font-size: 10px;">＋</button>
+          </div>
+
+          <button class="theme-btn" id="themeToggleBtn" style="display: none;">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Dark</span>
+          </button>
+
+          <!-- Hidden legacy license & status elements for renderer.js bindings -->
+          <div style="display: none;">
+            <div id="sidebarLicenseCard">
+              <button id="btnOpenLicenseModal"></button>
+              <span id="sideLicenseStatus"></span>
+              <span id="sideLicenseExpiryText"></span>
+            </div>
+            <span id="sideCdpStatus"><span class="status-dot"></span></span>
+            <strong id="sideActiveAccounts">0</strong>
+            <strong id="sideRunningTasks">0</strong>
+          </div>
+
+          <div class="sidebar-version">v0.3.9</div>
+        </div>
+      </aside>
+
+      <!-- ==================== MAIN WORKSPACE ==================== -->
+      <main class="workspace">
+        <!-- Topbar Header -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="app-breadcrumb">Muse AI Tool / <span id="topbarCurrentView">Tạo video</span></div>
+            <select class="select flow-selector-select" id="batchFlowSelect" title="Chọn luồng kịch bản">
+              <option value="default">Mặc định - 44</option>
+              <option value="flow-tiktok">Luồng TikTok #1</option>
+              <option value="flow-shopee">Luồng Shopee #2</option>
+              <option value="flow-ai">Luồng Kịch bản AI #3</option>
+            </select>
+          </div>
+
+          <div class="topbar-right">
+            <div class="status-badge" id="headerStatusBadge">
+              <div class="status-dot" id="headerStatusDot"></div>
+              <span id="headerStatusText">Đang nghỉ</span>
+            </div>
+            <div class="quota-pill-badge" id="headerQuotaBadge">
+              39% đã dùng · đặt lại 06/11
+            </div>
+            <button class="btn btn-primary" id="btnRunSelectedBatch">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Chạy tất cả</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- ============================================================
+             VIEW 1: TẠO VIDEO (BATCH SETUP & NGƯỜI MẪU)
+             ============================================================ -->
+        <section class="view-panel active" id="view-batch">
+          <div class="batch-setup-view">
+            <div class="batch-setup-header">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="background: rgba(238, 77, 45, 0.15); border: 1px solid rgba(238, 77, 45, 0.35); border-radius: 8px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                  🛒
+                </div>
+                <div>
+                  <div style="font-size: 15px; font-weight: 700; color: #fff;">Tạo Video Shopee Hàng Loạt</div>
+                  <div style="font-size: 11px; color: var(--text-dim);">Dán danh sách link Shopee, đính kèm người mẫu và cấu hình xuất video tự động</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <button class="btn btn-soft btn-sm" id="btnUploadCustomMedia" type="button" title="Tải ảnh sản phẩm từ máy tính (nếu không dùng Shopee)">
+                  📁 Tải từ máy tính
+                </button>
+              </div>
+            </div>
+
+            <!-- Full-Width 2-Column Responsive Workspace Grid -->
+            <div class="batch-setup-grid">
+              
+              <!-- LEFT COLUMN: Shopee Links & Dedicated Model Uploader -->
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                
+                <!-- 1. Shopee Batch Links Card -->
+                <div class="shopee-batch-card" style="display: flex; flex-direction: column; gap: 8px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="studio-field-label" style="margin: 0; display: flex; align-items: center; gap: 6px;">
+                      <span>📋 Danh sách link Shopee</span>
+                      <span id="shopeeLinkCountBadge" class="link-badge">0 link</span>
+                    </div>
+                    <div style="display: flex; gap: 6px;">
+                      <button type="button" id="btnPasteShopeeBatch" class="btn-xs-link" title="Dán nội dung từ Clipboard">📋 Dán từ clipboard</button>
+                      <button type="button" id="btnSampleShopeeBatch" class="btn-xs-link" title="Dán link ví dụ mẫu">Ví dụ</button>
+                      <button type="button" id="btnClearShopeeBatch" class="btn-xs-link" title="Xóa toàn bộ link đã nhập">Xóa</button>
+                    </div>
+                  </div>
+                  <textarea
+                    id="inputShopeeBatchUrls"
+                    class="textarea shopee-batch-textarea"
+                    style="min-height: 140px; font-family: ui-monospace, Menlo, Monaco, monospace; font-size: 12px; line-height: 1.5;"
+                    placeholder="Dán danh sách link Shopee tại đây (mỗi link 1 dòng)...&#10;Hỗ trợ: shopee.vn, s.shopee.vn, shope.ee, vn.shp.ee...&#10;Ví dụ:&#10;https://shopee.vn/product/88201679/17855010642&#10;https://s.shopee.vn/ao-croptop-nu&#10;https://shope.ee/giay-the-thao"
+                    spellcheck="false"
+                  ></textarea>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 10.5px;">
+                    <span class="badge" style="background: rgba(255,255,255,0.05); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.08);">✓ Mỗi link 1 dòng</span>
+                    <span class="badge" style="background: rgba(255,255,255,0.05); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.08);">✓ Hỗ trợ link rút gọn &amp; affiliate</span>
+                    <span class="badge" style="background: rgba(255,255,255,0.05); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.08);">✓ Tự động tải ảnh bìa &amp; album</span>
+                  </div>
+                </div>
+
+                <!-- 2. Dedicated Model / Character Uploader Card -->
+                <div class="model-manager-card" id="boxModelManager">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                    <div class="studio-field-label" style="margin: 0; display: flex; align-items: center; gap: 6px;">
+                      <span>👤 Ảnh Người mẫu AI (Tùy chọn)</span>
+                    </div>
+                    <span style="font-size: 10.5px; color: var(--text-dim);">Giữ khuôn mặt &amp; vóc dáng người mẫu</span>
+                  </div>
+
+                  <!-- Empty State: Clear upload prompt -->
+                  <div id="modelEmptyState" class="model-empty-dropzone" title="Bấm để chọn ảnh người mẫu từ máy tính">
+                    <div style="font-size: 32px; color: #c084fc;">👤</div>
+                    <div style="font-size: 12.5px; font-weight: 600; color: #fff;">Chưa chọn người mẫu</div>
+                    <div style="font-size: 11px; color: var(--text-dim); text-align: center; max-width: 360px;">
+                      Bấm nút bên dưới để chọn ảnh người mẫu từ máy tính (hoặc kéo thả ảnh vào đây)
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 6px;">
+                      <button type="button" class="btn btn-primary btn-sm" id="btnUploadModelDirect" style="padding: 7px 16px; font-weight: 600;">
+                        ➕ Tải ảnh Người mẫu lên
+                      </button>
+                      <button type="button" class="btn btn-soft btn-sm" id="btnNoModelOption" style="padding: 7px 12px;">
+                        🚫 Không dùng mẫu (Chỉ quay SP)
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Active State: Large Preview with actions (hidden by default) -->
+                  <div id="modelActiveState" class="model-active-card" style="display: none;">
+                    <img id="modelLargeThumb" src="" alt="Model Preview" class="model-large-thumb" />
+                    <div style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0;">
+                      <div style="display: flex; align-items: center; gap: 6px;">
+                        <span class="badge" style="background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); font-size: 10px; padding: 1px 6px;">
+                          🟢 Đang sử dụng người mẫu này
+                        </span>
+                      </div>
+                      <div id="modelLargeName" style="font-size: 12.5px; font-weight: 600; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                        model.jpg
+                      </div>
+                      <div style="font-size: 11px; color: var(--text-dim);">
+                        Ảnh này sẽ tự động gắn vào mọi video được tạo từ link Shopee.
+                      </div>
+                      <div style="display: flex; gap: 8px; margin-top: 4px;">
+                        <button type="button" class="btn btn-soft btn-sm" id="btnChangeModelDirect" style="padding: 4px 12px; font-size: 11px;">
+                          🔄 Đổi ảnh khác
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm" id="btnClearModelDirect" style="padding: 4px 12px; font-size: 11px;">
+                          🗑️ Bỏ người mẫu (Chỉ quay SP)
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- RIGHT COLUMN: Review Presets, Video Settings & Action -->
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                
+                <!-- 1. Review Preset Card -->
+                <div class="preset-box-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <div class="studio-field-label" style="margin: 0;">🎭 Phong cách Review AI</div>
+                    <button type="button" id="btnManagePresets" class="btn btn-soft btn-sm" style="padding: 2px 8px; font-size: 10.5px;">
+                      ⚙️ Sửa / Thêm Preset
+                    </button>
+                  </div>
+                  <select id="selectReviewPreset" class="select" style="width: 100%;"></select>
+                  <!-- Prompt template preview hint -->
+                  <div id="presetPromptPreview" class="preset-preview-hint"></div>
+                </div>
+
+                <!-- 2. Compact Video Settings Grid -->
+                <div class="shopee-batch-card" style="border-color: rgba(168, 85, 247, 0.35);">
+                  <div class="studio-field-label" style="margin-bottom: 8px;">⚙️ Thông số Video</div>
+                  <div class="studio-compact-grid">
+                    <!-- Aspect Ratio -->
+                    <div>
+                      <div class="studio-field-label">Khung hình</div>
+                      <select id="bulkAspectSelect" class="select" style="width: 100%;">
+                        <option value="9:16" selected>9:16 (TikTok/Shorts/Reels)</option>
+                        <option value="16:9">16:9 (Ngang TV/YouTube)</option>
+                        <option value="1:1">1:1 (Vuông Feed)</option>
+                        <option value="4:3">4:3</option>
+                        <option value="3:4">3:4</option>
+                      </select>
+                    </div>
+
+                    <!-- Duration -->
+                    <div>
+                      <div class="studio-field-label">Thời lượng</div>
+                      <select id="bulkDurationSelect" class="select" style="width: 100%;">
+                        <option value="10s">10 giây (Đơn)</option>
+                        <option value="20s" selected>20 giây (🔗 Tự ghép)</option>
+                        <option value="30s">30 giây (🔗 Tự ghép)</option>
+                        <option value="40s">40 giây (🔗 Tự ghép)</option>
+                        <option value="60s">60 giây (🔗 Tự ghép)</option>
+                      </select>
+                    </div>
+
+                    <!-- Resolution -->
+                    <div>
+                      <div class="studio-field-label">Độ phân giải</div>
+                      <select id="bulkQualitySelect" class="select" style="width: 100%;">
+                        <option value="1K">1K (1080p)</option>
+                        <option value="4K" selected>4K (Ultra HD)</option>
+                      </select>
+                    </div>
+
+                    <!-- Concurrency -->
+                    <div>
+                      <div class="studio-field-label">Số luồng đồng thời</div>
+                      <select id="bulkConcurrencySelect" class="select" style="width: 100%;">
+                        <option value="1">1 luồng</option>
+                        <option value="2" selected>2 luồng</option>
+                        <option value="3">3 luồng</option>
+                        <option value="4">4 luồng</option>
+                      </select>
+                    </div>
+
+                    <!-- Videos per link -->
+                    <div style="grid-column: span 2;">
+                      <div class="studio-field-label">Số video tạo ra cho mỗi link Shopee</div>
+                      <select id="selectVideosPerLink" class="select" style="width: 100%;">
+                        <option value="1" selected>1 video / link (Ảnh bìa chính đẹp nhất)</option>
+                        <option value="2">2 video / link (2 góc quay khác nhau)</option>
+                        <option value="3">3 video / link (3 ảnh album)</option>
+                        <option value="all">Toàn bộ ảnh album (Mỗi ảnh 1 video)</option>
+                      </select>
+                    </div>
+
+                    <!-- Nick Muse -->
+                    <div style="grid-column: span 2;">
+                      <div class="studio-field-label">Tài khoản Muse xử lý</div>
+                      <select id="bulkAccountSelect" class="select" style="width: 100%;">
+                        <option value="">🔄 Xoay vòng tài khoản LIVE tự động</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. Integrated Action & Progress Card -->
+                <div class="shopee-batch-card" style="background: rgba(22, 16, 44, 0.75); border: 1px solid rgba(168, 85, 247, 0.45); display: flex; flex-direction: column; gap: 10px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <span style="font-size: 14px;">⚡</span>
+                      <span style="font-size: 12px; font-weight: 600; color: #fff;">Sẵn sàng xử lý:</span>
+                    </div>
+                    <span id="batchSummaryDetail" style="font-size: 11.5px; font-weight: 600; color: #c084fc;">0 link Shopee · 0 video</span>
+                  </div>
+
+                  <!-- Real-time Progress Bar -->
+                  <div id="shopeeBatchProgressContainer" class="shopee-progress-container" style="display: none;">
+                    <div class="shopee-progress-bar-bg">
+                      <div id="shopeeBatchProgressBar" class="shopee-progress-bar-fill" style="width: 0%;"></div>
+                    </div>
+                    <div id="shopeeBatchProgressText" class="shopee-progress-text">Đang quét link 0/0...</div>
+                  </div>
+
+                  <!-- Main Submit Action Button -->
+                  <button class="btn btn-shopee-batch" id="btnStartShopeeBatch" type="button" style="padding: 13px; font-size: 13.5px; width: 100%;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16" style="stroke-width: 2.4;">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <span>⚡ Quét Media &amp; Chuyển Sang Hàng Chờ ➡️</span>
+                  </button>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Extra hidden elements for backward compatibility -->
+            <div style="display: none;">
+              <textarea id="bulkVideoPromptsInput"></textarea>
+              <div id="promptCharCounter"></div>
+              <button id="btnQuickAiPrompts"></button>
+              <button id="btnModeFree"></button>
+              <button id="btnModeModel"></button>
+              <div id="formModeFree"></div>
+              <div id="formModeModel"></div>
+              <div id="boxRefMedia"></div>
+              <div id="productDropZone"></div>
+              <input id="inputShopeeUrl" />
+              <button id="btnExtractShopee"></button>
+              <div id="shopeeStatusText"></div>
+              <div id="bulkModelDropZone"></div>
+              <div id="bulkOutfitDropZone"></div>
+              <div id="bulkCharacterPreviewBox"></div>
+              <img id="bulkCharacterThumb" />
+              <span id="bulkCharacterName"></span>
+              <button id="btnClearBulkCharacter"></button>
+              <button id="btnUploadBulkProduct"></button>
+              <div id="boxUploadedPhotosGrid"></div>
+              <div id="bulkProductListBox"></div>
+              <div id="toggleLockCharacter"></div>
+              <div id="aspectPillGrid"></div>
+              <div id="btnToggleAdvanced"></div>
+              <span id="accordionArrowIcon"></span>
+              <div id="studioAdvancedBox"></div>
+              <button id="btnLoadAndRunBulk"></button>
+              <button id="btnRunAllQueue"></button>
+              <select id="selectModelOption"><option value="none">none</option></select>
+              <div id="modelPreviewContainer"></div>
+              <img id="modelThumbPreview" />
+              <button id="btnChangeModelImage"></button>
+              <button id="btnClearModelImage"></button>
+              <button id="btnResetDefaultPrompts"></button>
+              <input id="promptStreamCountInput" value="3" />
+              <button id="btnCreateStreamsFromPrompt"></button>
+              <button id="btnAddOneStream"></button>
+              <button id="btnPromptUploadProducts"></button>
+              <button id="btnUploadBulkProductTop"></button>
+              <button id="btnUploadBulkCharacter"></button>
+              <button id="btnClearBulkProduct"></button>
+              <button id="btnToggleBulkDrawer"></button>
+              <span id="bulkProductCountBadge"></span>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ============================================================
+             VIEW 2: HÀNG CHỜ VIDEO (SPACIOUS FULL-WIDTH QUEUE)
+             ============================================================ -->
+        <section class="view-panel" id="view-queue">
+          <div class="queue-fullview">
+            
+            <!-- Queue Top Toolbar -->
+            <div class="queue-fullview-header">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span style="font-size: 18px;">📋</span>
+                  <div>
+                    <div style="font-size: 15px; font-weight: 700; color: #fff;">
+                      Hàng Đợi Video Đang Chờ Tạo (<span id="queueTitleBadge">0 luồng</span>)
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-dim);">
+                      Toàn bộ các luồng video được sắp xếp và thực thi lần lượt theo số luồng tài khoản
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-soft btn-sm" id="btnQueueAddNew">➕ Thêm link mới</button>
+                  <button class="btn btn-danger btn-sm" id="btnDeleteSelectedBatch">🗑 Xóa đã chọn</button>
+                  <button class="btn btn-soft btn-sm" id="btnDownloadSelectedBatch">⬇ Tải video chọn</button>
+                  <button class="btn btn-primary" id="btnQueueRunAll" style="padding: 8px 16px; font-size: 13px; font-weight: 700;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <span>🚀 Bắt đầu chạy tất cả</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Filter Pills & Search Filter Row -->
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 12px;">
+                <div class="filter-pills-wrap">
+                  <div class="f-pill active" id="pillFilterAll">Tất cả <strong id="batchStatTotal">0</strong></div>
+                  <div class="f-pill" id="pillFilterDone">Hoàn tất <strong id="batchStatDone">0</strong></div>
+                  <div class="f-pill" id="pillFilterRunning">Đang tạo <strong id="batchStatRunning">0</strong></div>
+                  <div class="f-pill" id="pillFilterSelected" style="display: none;">Đã chọn <strong id="batchStatSelected">0</strong></div>
+                </div>
+
+                <div style="display: flex; gap: 8px; align-items: center;">
+                  <input type="text" id="queueSearchInput" class="search-input-box" style="min-width: 220px;" placeholder="Tìm tên sản phẩm hoặc prompt..." />
+                  <select class="select select-sm" id="queueSortSelect" style="width: auto; min-width: 105px;">
+                    <option value="newest">⇅ Mới nhất</option>
+                    <option value="oldest">⇅ Cũ nhất</option>
+                    <option value="status">⇅ Trạng thái</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Queue Scroll Table Area -->
+            <div class="queue-fullview-table-wrap">
+              <table class="data-table" id="batchTable" style="width: 100%;">
+                <thead>
+                  <tr>
+                    <th style="width: 32px"><input type="checkbox" id="selectAllBatch" checked /></th>
+                    <th style="width: 36px">#</th>
+                    <th style="width: 130px">Ảnh SP</th>
+                    <th style="width: 80px">Ảnh Mẫu</th>
+                    <th>Tên Sản Phẩm &amp; Nội Dung Prompt</th>
+                    <th style="width: 170px">Tỉ lệ · Thời lượng · CL</th>
+                    <th style="width: 100px">Ních Muse</th>
+                    <th style="width: 110px">Trạng thái</th>
+                    <th style="width: 90px">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="batchTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Preview Modal/Drawer Support kept intact for click preview -->
+            <div style="display: none;">
+              <div id="studioPreviewPanel">
+                <div id="studioPreviewPlaceholder"></div>
+                <video id="studioPreviewVideo"></video>
+                <img id="studioPreviewImg" />
+                <div id="studioPreviewTitle"></div>
+                <div id="studioPreviewMeta"></div>
+                <button id="btnStudioDownload"></button>
+                <button id="btnStudioRerun"></button>
+                <button id="btnStudioMuseLink"></button>
+                <button id="btnStudioEdit"></button>
+                <button id="btnStudioFullscreen"></button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ============================================================
+             VIEW 3: VIDEO HOÀN THÀNH (FINISHED VIDEOS GALLERY)
+             ============================================================ -->
+        <section class="view-panel" id="view-completed">
+          <div class="completed-videos-view">
+            
+            <!-- Completed Header -->
+            <div class="completed-videos-header">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 20px;">🎬</span>
+                <div>
+                  <div style="font-size: 15px; font-weight: 700; color: #fff;">
+                    Bộ Sưu Tập Video Hoàn Thành (<span id="completedVideoCountText">0 video</span>)
+                  </div>
+                  <div style="font-size: 11px; color: var(--text-dim);">
+                    Các video đã hoàn tất xuất bản, sẵn sàng xem trực tiếp hoặc tải về máy
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <input type="text" id="completedSearchInput" class="search-input-box" style="min-width: 200px;" placeholder="Tìm video theo tên..." />
+                <button class="btn btn-soft btn-sm" id="btnRefreshCompleted">🔄 Làm mới</button>
+                <button class="btn btn-primary btn-sm" id="btnOpenCompletedFolder">📂 Mở thư mục trên Mac</button>
+              </div>
+            </div>
+
+            <!-- Completed Video Cards Grid -->
+            <div class="completed-video-grid" id="completedVideosGrid"></div>
+
+          </div>
+        </section>
+
+        <!-- ============================================================
+             VIEW 2: QUẢN LÝ TÀI KHOẢN & PROXY (ACCOUNTS DASHBOARD)
+             ============================================================ -->
+        <section class="view-panel" id="view-accounts">
+          <div class="accounts-layout">
+
+            <!-- 4 KPI Stats Cards -->
+            <div class="kpi-row">
+              <div class="kpi-card">
+                <div class="kpi-title">Tài khoản đang dùng</div>
+                <div class="kpi-value"><span id="accStatActive">0</span> <span style="font-size: 12px; color: var(--text-dim); font-weight: 400;">/ <span id="accStatTotal">0</span></span></div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Phiên tốt</div>
+                <div class="kpi-value" style="color: #4ade80;"><span id="accLiveSessionCount">0</span> <span style="font-size: 12px; color: var(--text-dim); font-weight: 400;">/ <span id="accTotalCountClone">0</span></span></div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Tác vụ đang chạy</div>
+                <div class="kpi-value"><span id="accRunningTaskCount">0</span> <span style="font-size: 11px; color: var(--text-dim); font-weight: 400;">(0 luồng ảnh · 0 video)</span></div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-title">Hạn mức tuần trung bình</div>
+                <div class="kpi-value" style="color: #c084fc;">78% <span style="font-size: 11px; color: var(--text-dim); font-weight: 400;">đã dùng</span></div>
+              </div>
+            </div>
+
+            <!-- Dispatch Controls Bar -->
+            <div class="dispatch-toolbar">
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span>TK chạy đồng thời:</span>
+                <span class="number-badge">0</span>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span>Tổng luồng:</span>
+                <span class="number-badge">8</span>
+              </div>
+
+              <div class="tab-segmented" style="padding: 2px;">
+                <button type="button" class="seg-btn active" style="padding: 3px 10px; font-size: 11px;">Luân phiên</button>
+                <button type="button" class="seg-btn" style="padding: 3px 10px; font-size: 11px;">Lần lượt</button>
+              </div>
+
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" checked style="accent-color: #9333ea;" />
+                <span>Dùng token bổ sung khi hết hạn mức tuần</span>
+              </label>
+
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" checked style="accent-color: #9333ea;" />
+                <span>Hết hạn mức &amp; token vẫn tạo tiếp</span>
+              </label>
+
+              <!-- Touch VPN / Proxy selector to solve 403 -->
+              <div style="margin-left: auto; display: flex; align-items: center; gap: 6px;">
+                <input type="checkbox" id="checkTouchVpn" style="accent-color: #9333ea;" />
+                <span>Bật Touch VPN / Proxy:</span>
+                <select class="select" id="selectTouchVpnLocation" style="padding: 3px 8px; font-size: 11px; color: #d8b4fe;">
+                  <option value="random-us">random-us (Hoa Kỳ)</option>
+                  <option value="us-east-1">us-east-1 (New York)</option>
+                  <option value="us-west-1">us-west-1 (California)</option>
+                  <option value="uk-london">uk-london (Anh Quốc)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Action Toolbar -->
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button class="btn btn-soft btn-sm" id="btnRenewAllAccounts">Kiểm tra &amp; Làm mới phiên</button>
+              <select id="multiLoginCountSelect" class="select" style="padding: 4px 8px; font-size: 11.5px; width: 120px;">
+                <option value="1" selected>1 tài khoản</option>
+                <option value="2">2 tài khoản</option>
+                <option value="3">3 tài khoản</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btnBrowserLoginCookie">Đăng nhập qua Chrome</button>
+              <button class="btn btn-danger btn-sm" id="btnCloseLoginChrome" hidden>Hủy đăng nhập</button>
+              
+              <button class="btn btn-soft btn-sm" id="btnAccountCookie">Nhập cookie</button>
+              <button class="btn btn-soft btn-sm" id="btnAccountLocalApi">API cục bộ</button>
+
+              <button class="btn btn-primary btn-sm" id="btnOpenProxyModal" style="background: linear-gradient(135deg, #9333ea, #6366f1); border: none; font-weight: 500; display: inline-flex; align-items: center; gap: 5px;">
+                <span>⚡ Dán danh sách Proxy</span>
+              </button>
+              <span id="proxySummaryBadge" style="font-size: 11px; padding: 3px 8px; border-radius: 999px; background: rgba(147, 51, 234, 0.15); border: 1px solid rgba(147, 51, 234, 0.3); color: #c084fc;">Proxy: 0 đã lưu</span>
+
+              <div style="margin-left: auto;">
+                <span id="accStatInvalid" style="display: none;">0</span>
+              </div>
+            </div>
+
+            <!-- Quick Proxy Import Card -->
+            <div class="card proxy-import-card" id="proxyImportPanel" hidden style="background: rgba(22, 17, 44, 0.95); border: 1px solid #9333ea; border-radius: var(--radius-sm); padding: 14px; margin-top: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div style="font-weight: 600; font-size: 13.5px; color: #f3e8ff; display: flex; align-items: center; gap: 6px;">
+                  <span>⚡ Dán danh sách Proxy (Webshare / US / Datacenter)</span>
+                </div>
+                <span style="font-size: 11px; color: #c084fc; cursor: pointer; text-decoration: underline;" id="btnFillSampleProxy">Dán mẫu thử</span>
+              </div>
+              
+              <textarea id="proxyListInput" class="textarea" rows="5" style="width: 100%; font-family: monospace; font-size: 12px; background: rgba(10, 7, 24, 0.85); border-color: rgba(147, 51, 234, 0.4); color: #e9d5ff; line-height: 1.5;" placeholder="Dán danh sách proxy vào đây (mỗi proxy một dòng). Hỗ trợ:&#10;• IP:PORT (VD: 45.14.224.12:8080)&#10;• IP:PORT:USER:PASS (VD: 45.14.224.12:8080:username:password)&#10;• http://user:pass@IP:PORT&#10;• socks5://user:pass@IP:PORT"></textarea>
+
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px;">
+                <div style="display: flex; align-items: center; gap: 14px; font-size: 12px;">
+                  <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                    <input type="checkbox" id="checkAutoAssignProxy" checked style="accent-color: #9333ea;" />
+                    <span>Tự động gán lần lượt cho các tài khoản</span>
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                    <input type="checkbox" id="checkReplaceProxies" checked style="accent-color: #9333ea;" />
+                    <span>Ghi đè danh sách cũ</span>
+                  </label>
+                  <span style="color: #4ade80; font-weight: 500;" id="proxyDetectedLabel">0 proxy hợp lệ</span>
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-soft btn-sm" id="btnCheckFirstProxy" type="button">Kiểm tra kết nối IP</button>
+                  <button class="btn btn-soft btn-sm" id="btnCloseProxyPanel" type="button">Đóng</button>
+                  <button class="btn btn-primary btn-sm" id="btnSaveProxyList" type="button" style="background: linear-gradient(135deg, #9333ea, #7c3aed);">Lưu &amp; Áp dụng ngay</button>
+                </div>
+              </div>
+
+              <div id="proxyCheckStatusBox" style="display: none; margin-top: 10px; padding: 8px 12px; border-radius: 6px; font-size: 12px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1);"></div>
+            </div>
+
+            <!-- Cookie manual input panel -->
+            <div class="card account-cookie-fields" id="accountCookieDetails" hidden style="background: rgba(22, 17, 44, 0.9); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px;">
+              <label class="studio-field-label" for="accNameInput">Tên tài khoản (tùy chọn)</label>
+              <input type="text" id="accNameInput" class="input" style="width: 100%; margin-bottom: 8px;" placeholder="VD: Muse Pro US" />
+              <label class="studio-field-label" for="accCookieInput">
+                Cookie Muse.ai (<code>hatch_sess</code>, <code>hatch_vml</code>, <code>hatch_gw</code>)
+              </label>
+              <textarea id="accCookieInput" class="textarea" rows="3" style="width: 100%;" placeholder='Dán chuỗi cookie hoặc mảng JSON...'></textarea>
+              <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+                <button class="btn btn-primary btn-sm" id="btnAddAccountManual">Lưu và kiểm tra</button>
+              </div>
+            </div>
+
+            <!-- Local API panel -->
+            <div class="card local-api-fields" id="accountLocalApi" hidden style="background: rgba(22, 17, 44, 0.9); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px;">
+              <div class="studio-field-label">Base URL API Cục Bộ</div>
+              <input id="localApiBase" class="input" style="width: 100%; margin-bottom: 8px;" readonly>
+              <div class="studio-field-label">API Key</div>
+              <div style="display: flex; gap: 8px;">
+                <input id="localApiKey" class="input" type="password" style="flex: 1;" readonly>
+                <button class="btn btn-soft btn-sm" type="button" id="btnToggleLocalApiKey">Hiện API key</button>
+              </div>
+            </div>
+
+            <!-- Accounts Table / Stack -->
+            <div style="flex: 1; overflow-y: auto;">
+              <table class="data-table account-table" style="width: 100%;">
+                <thead>
+                  <tr>
+                    <th>Tài khoản</th>
+                    <th style="width: 140px;">Proxy / Mạng</th>
+                    <th>Phiên làm việc</th>
+                    <th>Quota tuần</th>
+                    <th>Hoạt động</th>
+                    <th style="width: 140px;">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="accountsTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Account detail dialog -->
+            <dialog class="account-detail modal-card" id="accountDetailDialog">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h3 id="accountDetailTitle" style="color: #fff; font-size: 14px;">Chi tiết tài khoản</h3>
+                <button class="btn btn-soft btn-sm" id="btnCloseAccountDetail">✕</button>
+              </div>
+              <div id="accountDetailBody"></div>
+              <div id="accountDeleteConfirmation" hidden style="margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line);">
+                <p style="font-size: 11.5px; color: #fca5a5; margin-bottom: 8px;">Xóa cookie và hồ sơ Chrome của tài khoản này?</p>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-soft btn-sm" id="btnCancelAccountDelete">Giữ tài khoản</button>
+                  <button class="btn btn-danger btn-sm" id="btnConfirmAccountDelete" data-acc-action="confirm-delete">Xác nhận xóa</button>
+                </div>
+              </div>
+            </dialog>
+
+          </div>
+        </section>
+
+        <!-- Hidden legacy views for backward compatibility (Chat, Tasks, Old Media) -->
+        <div style="display: none;">
+          <section class="view-panel" id="view-chat">
+            <select id="chatModelSelect"><option value="muse-spark">spark</option></select>
+            <button id="btnClearChat"></button>
+            <div id="chatMessagesBox"></div>
+            <input type="text" id="chatPromptInput" />
+            <button id="btnSendChat"></button>
+            <select id="scriptProviderSelect"><option value="muse-spark">spark</option></select>
+            <select id="scriptGeminiModelSelect"><option value="gemini-2.5-flash">flash</option></select>
+            <div id="geminiKeyConfigBox"><input id="scriptGeminiKeyInput" /><button id="btnTestGeminiKey"></button></div>
+            <textarea id="scriptTopicInput"></textarea>
+            <button id="btnUploadScriptCharacter"></button>
+            <div id="scriptCharacterPreviewBox"><img id="scriptCharacterThumb"><span id="scriptCharacterName"></span><button id="btnClearScriptCharacter"></button></div>
+            <button id="btnUploadScriptProduct"></button>
+            <div id="scriptProductListBox"></div>
+            <button id="btnClearScriptProduct"></button>
+            <select id="scriptCountSelect"><option value="3">3</option></select>
+            <select id="scriptTargetMode"><option value="video">video</option></select>
+            <select id="scriptDurationSelect"><option value="20s">20s</option></select>
+            <select id="scriptQualitySelect"><option value="4K">4K</option></select>
+            <button id="btnGenerateScriptPrompts"></button>
+            <textarea id="scriptResultOutput"></textarea>
+            <button id="btnPushScriptToBatch"></button>
+            <button id="btnPushAndRunScriptBatch"></button>
+          </section>
+
+          <section class="view-panel" id="view-media">
+            <span id="mediaStatTotal">0</span>
+            <select id="mediaFilterSelect"><option value="all">all</option></select>
+            <button id="btnRefreshMedia"></button>
+            <button id="btnOpenMediaFolderGallery"></button>
+            <div id="mediaGalleryGrid"></div>
+          </section>
+
+          <section class="view-panel" id="view-tasks">
+            <button id="btnRefreshTasks"></button>
+            <button id="btnClearTasks"></button>
+            <tbody id="tasksTableBody"></tbody>
+            <pre id="engineLogsBox"></pre>
+          </section>
+        </div>
+
+
+
+        <!-- Bottom Realtime Status / Log Bar -->
+        <footer class="bottom-status-bar" id="bottomStatusBar">
+          <div class="log-snippet-wrap">
+            <span style="color: var(--text-dim);">Mỗi TK 1 Chrome.</span>
+            <span style="color: #a855f7; font-weight: 600;">>_ Nhật ký:</span>
+            <span id="bottomLogText">[Tài khoản 2] Đăng nhập Muse thành công, đã ẩn Chrome.</span>
+          </div>
+          <div style="display: flex; gap: 12px;">
+            <span style="cursor: pointer;" id="btnCopyBottomLog">Sao chép</span>
+            <span style="cursor: pointer;" id="btnClearBottomLog">Xoá</span>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+
+    <!-- Hidden elements for file inputs & modals -->
+    <div class="modal-backdrop hidden" id="mediaPreviewModal">
+      <div class="modal-box modal-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span id="modalMediaTitle" style="color: #fff; font-weight: 600;">Xem trước Media</span>
+          <div style="display: flex; gap: 8px;">
+            <a class="btn btn-primary btn-sm" id="modalDownloadBtn" href="#" download>⬇ Tải xuống</a>
+            <button class="btn btn-soft btn-sm" id="modalCloseBtn">✕ Đóng</button>
+          </div>
+        </div>
+        <div class="modal-body" id="modalMediaBody"></div>
+      </div>
+    </div>
+
+    <!-- Welcome Modal (kept intact) -->
+    <div class="modal-backdrop hidden" id="welcomeCoffeeModal">
+      <div class="modal-box modal-card" style="max-width: 500px;">
+        <h3 id="welcomeTitle" style="color: #fff; margin-bottom: 8px;">Chào mừng đến với Muse Studio!</h3>
+        <button class="btn btn-soft btn-sm" id="btnWelcomeClose" style="float: right;">×</button>
+        <div id="welcomeLicenseSection" style="display: none;">
+          <span id="welcomeLicenseBadge"></span>
+          <textarea id="licenseKeyInput"></textarea>
+          <button id="btnSubmitLicense"></button>
+          <div id="licenseStatusAlert"></div>
+          <button id="btnRefreshLicense"></button>
+        </div>
+        <button class="btn btn-primary" id="btnWelcomeStartTool">Vào Muse Studio</button>
+      </div>
+    </div>
+
+    <!-- Review Preset Manager Modal -->
+    <div class="modal-backdrop hidden" id="presetManagerModal">
+      <div class="modal-box modal-card" style="max-width: 620px; width: 90%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--line-subtle); padding-bottom: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 16px;">🎭</span>
+            <span style="color: #fff; font-weight: 700; font-size: 14px;">Quản Lý Phong Cách Review Video</span>
+          </div>
+          <button class="btn btn-soft btn-sm" id="btnClosePresetModal" type="button" style="padding: 2px 8px;">✕</button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <!-- Select preset to edit -->
+          <div>
+            <div class="studio-field-label">Chọn phong cách để sửa hoặc thêm mới</div>
+            <div style="display: flex; gap: 8px;">
+              <select id="presetModalSelect" class="select" style="flex: 1;"></select>
+              <button class="btn btn-soft btn-sm" id="btnPresetModalNew" type="button" style="white-space: nowrap;">+ Thêm mới</button>
+              <button class="btn btn-danger btn-sm" id="btnPresetModalDelete" type="button" style="padding: 4px 10px;">🗑️ Xóa</button>
+            </div>
+          </div>
+
+          <!-- Preset Name -->
+          <div>
+            <div class="studio-field-label">Tên phong cách</div>
+            <input type="text" id="presetModalNameInput" class="input" placeholder="Ví dụ: KOC Đập hộp &amp; Trải nghiệm..." />
+          </div>
+
+          <!-- Prompt Template -->
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+              <div class="studio-field-label" style="margin: 0;">Mẫu Prompt (Dùng biến tự động)</div>
+              <div style="display: flex; gap: 4px;">
+                <button type="button" class="btn btn-soft btn-xs tag-var-btn" data-var="{ten_sp}">+ {ten_sp}</button>
+                <button type="button" class="btn btn-soft btn-xs tag-var-btn" data-var="{mo_ta}">+ {mo_ta}</button>
+                <button type="button" class="btn btn-soft btn-xs tag-var-btn" data-var="{thong_so}">+ {thong_so}</button>
+                <button type="button" class="btn btn-soft btn-xs tag-var-btn" data-var="{nguoi_mau}">+ {nguoi_mau}</button>
+              </div>
+            </div>
+            <textarea
+              id="presetModalTemplateInput"
+              class="textarea"
+              style="min-height: 90px; font-size: 12px; line-height: 1.5;"
+              placeholder="Nhập mẫu prompt tại đây. Hệ thống sẽ tự thay {ten_sp} bằng tên thật của sản phẩm..."
+            ></textarea>
+            <div style="font-size: 10.5px; color: var(--text-dim); margin-top: 4px;">
+              💡 <strong>Biến thông minh:</strong> <code style="color:#c084fc;">{ten_sp}</code> = Tên sản phẩm Shopee, <code style="color:#c084fc;">{mo_ta}</code> = Mô tả ngắn, <code style="color:#c084fc;">{nguoi_mau}</code> = Tên người mẫu (nếu có).
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; border-top: 1px solid var(--line-subtle); padding-top: 10px;">
+            <button class="btn btn-soft btn-sm" id="btnPresetModalResetDefault" type="button" style="color: #fca5a5;">Khôi phục mặc định</button>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-soft btn-sm" id="btnPresetModalCancel" type="button">Hủy</button>
+              <button class="btn btn-primary btn-sm" id="btnPresetModalSave" type="button" style="padding: 6px 16px;">💾 Lưu Preset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <input type="file" id="hiddenRowImageInput" accept="image/*" style="display: none;" />
+    <input type="file" id="hiddenCharacterImageInput" accept="image/*" style="display: none;" />
+    <input type="file" id="hiddenProductImageInput" accept="image/*" style="display: none;" />
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="./bridge.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

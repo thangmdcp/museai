@@ -1,0 +1,14 @@
+/target/
+/dist/
+/.build/
+/test-results/
+/ui/node_modules/
+/ui/.next/
+/ui/out/
+__pycache__/
+*.pyc
+*.bak
+*.tsbuildinfo
+.env
+.env.*
+*.DS_Store
